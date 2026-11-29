@@ -10,9 +10,22 @@ ListeningX 许可证
 1. 下载、安装和运行本软件。
 2. 为个人学习复制本软件。
 3. 修改源代码，供自己使用。
-4. 免费把本软件或修改版分享给别人，但必须同时附上本许可证全文，并保留上面的版权声明。分享修改版时，要注明改了什么。
+4. 免费把本软件或修改版分享给别人，但必须同时遵守下面的来源声明。
 
-二、不可以做的事
+二、来源声明
+
+如果有人修改了本软件，并发布、分享或上架自己的新版本，无论改动多少，都必须在明显位置写明：
+
+1. 该版本基于 ListeningX，用了 ListeningX 的代码。
+2. ListeningX 的原作者是 lealice000005。
+3. 原项目地址：https://github.com/leealice000005/ListeningX
+4. 自己改了什么。
+
+可以给新版本另起名字，但不能把改过的程序说成完全是自己的原创，也不能隐瞒用过 ListeningX。只在自己电脑上修改、不发布给别人的，不必另发声明。
+
+发布修改版时，还要附上本许可证全文，并保留版权声明。
+
+三、不可以做的事
 
 未经版权人书面许可，任何人不得：
 
@@ -20,14 +33,15 @@ ListeningX 许可证
 2. 把本软件放进收费软件、收费课程、付费会员或任何要付钱才能得到的产品或服务里。
 3. 用本软件的名称或代码，做成自己的付费产品。
 4. 删掉版权声明或本许可证。
+5. 修改后发布，却不写明基于 ListeningX，或把它说成自己从零写的。
 
 个人免费使用，以及免费分享给别人学习，不属于出售。
 
-三、版权
+四、版权
 
 本软件的版权归版权人所有。本许可证只给出上面写明的使用权利，没有把版权转让给别人。
 
-四、不提供保证
+五、不提供保证
 
 本软件按当前样子提供。版权人不保证它没有错误，也不对使用它造成的损失负责。
 
@@ -45,9 +59,22 @@ Anyone may, free of charge:
 1. Download, install, and run this software.
 2. Make copies for personal study.
 3. Modify the source code for their own use.
-4. Share this software, or a modified version, with others at no charge, if they include this whole license and keep the copyright notice above. A shared modification must say what changed.
+4. Share this software, or a modified version, with others at no charge, if they also follow the attribution rules below.
 
-2. You may not
+2. Attribution
+
+If someone modifies this software and publishes, shares, or lists a new version, however small the change, they must state in a prominent place:
+
+1. The version is based on ListeningX and uses ListeningX code.
+2. The original author of ListeningX is lealice000005.
+3. The original project address: https://github.com/leealice000005/ListeningX
+4. What they changed.
+
+They may give the new version its own name. They may not present the changed program as entirely their own original work, or hide that they used ListeningX. Changing it only on their own computer, without publishing it, does not require a separate notice.
+
+A published modification must also include this whole license and keep the copyright notice.
+
+3. You may not
 
 Without written permission from the copyright holder, no one may:
 
@@ -55,13 +82,14 @@ Without written permission from the copyright holder, no one may:
 2. Include this software in paid software, a paid course, a paid membership, or any product or service that people must pay to receive.
 3. Turn this software's name or code into their own paid product.
 4. Remove the copyright notice or this license.
+5. Publish a modification without stating that it is based on ListeningX, or describe it as written from scratch.
 
 Using it yourself for free, and sharing it with others for free study, is not selling.
 
-3. Copyright
+4. Copyright
 
 The copyright holder owns the copyright in this software. This license gives only the permissions written above. It does not transfer the copyright.
 
-4. No warranty
+5. No warranty
 
 This software is provided as it is. The copyright holder does not promise that it is free of errors, and is not liable for loss caused by using it.
