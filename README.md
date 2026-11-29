@@ -15,6 +15,10 @@
 - 跟读录音、发音打分、盲听和复述日程
 - 安卓版和 iPhone 版
 
+## 许可
+
+版权归作者所有。任何人可以免费下载和使用，也可以免费分享。不可以出售，也不可以放进收费产品或付费课程。全文在 [LICENSE](LICENSE)。
+
 ## 下载
 
 免费。在 [Releases](https://github.com/leealice000005/ListeningX/releases) 里下载 Source code (zip)。
