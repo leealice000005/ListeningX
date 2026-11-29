@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Listening Ripper X</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Library -->
+  <section id="libraryView" class="page">
+    <header class="site-header">
+      <div class="brand-block">
+        <div class="brand">Listening Ripper X</div>
+        <div class="tagline">Build Your English Listening Muscles.</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btnShowWorkouts" class="btn btn-text">My Library</button>
+        <button type="button" id="btnAddLesson" class="btn btn-accent">+ Add Workout</button>
+      </div>
+    </header>
+
+    <div class="page-body narrow">
+      <!-- Categories home -->
+      <div id="categoriesHome">
+        <h2 class="section-label">精听精练</h2>
+        <p class="section-hint">把练过的句子收进小册子，按包复习（例如 精听精练 001）。</p>
+        <div id="drillList" class="drill-rows"></div>
+        <button type="button" id="btnNewDrill" class="btn btn-ghost category-new">+ 新建精听精练</button>
+        <p id="drillEmpty" class="empty-note" hidden>还没有精听精练。打开一课，勾选句子后点「加入精听精练」。</p>
+
+        <h2 class="section-label" style="margin-top: 1.6rem;">My Listening Ripper X</h2>
+        <div id="categoryList" class="category-rows"></div>
+        <button type="button" id="btnNewCategory" class="btn btn-ghost category-new">+ New Category</button>
+        <p id="libraryEmpty" class="empty-note" hidden>No categories yet. Click + New Category to start.</p>
+      </div>
+
+      <!-- Category workouts -->
+      <div id="categoryDetail" hidden>
+        <div class="category-detail-head">
+          <button type="button" id="btnBackCategories" class="btn btn-text">← Categories</button>
+          <div class="category-detail-title-row">
+            <h2 id="categoryDetailTitle" class="section-label">Category</h2>
+            <div class="menu-wrap">
+              <button type="button" id="btnCategoryMenu" class="btn btn-text menu-trigger" aria-label="Category menu">⋯</button>
+              <div id="categoryMenu" class="menu-pop" hidden>
+                <button type="button" data-action="rename">Rename</button>
+                <button type="button" data-action="delete" class="danger">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom: 0.6rem;">
+          <button type="button" id="btnAddInCategory" class="btn btn-accent">+ Add Workout</button>
+        </div>
+        <div id="lessonList" class="lesson-rows"></div>
+        <p id="categoryEmpty" class="empty-note" hidden>No workouts in this category yet.</p>
+      </div>
+
+      <p id="bootError" class="error-note" hidden></p>
+    </div>
+  </section>
+
+  <!-- New Category modal -->
+  <div id="categoryModal" class="modal" hidden>
+    <div class="modal-panel">
+      <div class="modal-top">
+        <strong id="categoryModalTitle">New Category</strong>
+        <button type="button" id="btnCloseCategoryModal" class="btn btn-text">Close</button>
+      </div>
+      <label class="field">
+        <span>Category name</span>
+        <input id="categoryNameInput" type="text" maxlength="80" placeholder="e.g. TED" />
+      </label>
+      <p id="categoryModalMsg" class="warn-note" hidden></p>
+      <div class="btn-row end">
+        <button type="button" id="btnCancelCategoryModal" class="btn btn-text">Cancel</button>
+        <button type="button" id="btnSaveCategory" class="btn btn-accent">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add to 精听精练 modal -->
+  <div id="drillModal" class="modal" hidden>
+    <div class="modal-panel">
+      <div class="modal-top">
+        <strong id="drillModalTitle">加入精听精练</strong>
+        <button type="button" id="btnCloseDrillModal" class="btn btn-text">Close</button>
+      </div>
+      <p id="drillModalSummary" class="section-hint"></p>
+      <label class="field">
+        <span>放到哪个包</span>
+        <select id="drillPackSelect"></select>
+      </label>
+      <p id="drillModalMsg" class="warn-note" hidden></p>
+      <div class="btn-row end">
+        <button type="button" id="btnCancelDrillModal" class="btn btn-text">Cancel</button>
+        <button type="button" id="btnConfirmDrillAdd" class="btn btn-accent">加入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename / Move Workout modal -->
+  <div id="workoutEditModal" class="modal" hidden>
+    <div class="modal-panel">
+      <div class="modal-top">
+        <strong id="workoutEditTitle">Edit Workout</strong>
+        <button type="button" id="btnCloseWorkoutEdit" class="btn btn-text">Close</button>
+      </div>
+      <div id="workoutRenameFields">
+        <label class="field">
+          <span>English Title</span>
+          <input id="editEnglishTitle" type="text" placeholder="Optional" />
+        </label>
+        <label class="field">
+          <span>Chinese Title</span>
+          <input id="editChineseTitle" type="text" placeholder="可选" />
+        </label>
+      </div>
+      <div id="workoutMoveFields" hidden>
+        <label class="field">
+          <span>Move to</span>
+          <select id="editMoveCategory"></select>
+        </label>
+      </div>
+      <p id="workoutEditMsg" class="warn-note" hidden></p>
+      <div class="btn-row end">
+        <button type="button" id="btnCancelWorkoutEdit" class="btn btn-text">Cancel</button>
+        <button type="button" id="btnSaveWorkoutEdit" class="btn btn-accent">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Workout modal -->
+  <div id="addModal" class="modal" hidden>
+    <div class="modal-panel wide">
+      <div class="modal-top">
+        <strong>New Workout</strong>
+        <button type="button" id="btnCloseModal" class="btn btn-text">Close</button>
+      </div>
+
+      <div class="import-tabs" role="tablist">
+        <button type="button" class="import-tab active" data-tab="url" id="tabUrl">Import from URL</button>
+        <button type="button" class="import-tab" data-tab="local" id="tabLocal">Import Local Media</button>
+        <button type="button" class="import-tab" data-tab="reading" id="tabReading">Import Reading</button>
+        <button type="button" class="import-tab" data-tab="files" id="tabFiles">Import MP4 + SRT</button>
+      </div>
+
+      <div id="importUrlPanel" class="import-panel">
+        <label class="field">
+          <span>Video URL</span>
+          <input id="videoUrl" type="url" placeholder="YouTube / BBC Audio·Sounds / Learning English / .mp3…" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>Title <span class="muted">(optional)</span></span>
+          <input id="urlTitle" type="text" placeholder="Auto from video title if empty" />
+        </label>
+        <label class="field">
+          <span>Category</span>
+          <select id="urlCategory"></select>
+        </label>
+        <label class="field">
+          <span>YouTube cookies <span class="muted">(下载验证)</span></span>
+          <select id="urlCookies">
+            <option value="auto" selected>Auto（自动：Chrome 等）</option>
+            <option value="chrome">Chrome</option>
+            <option value="safari">Safari</option>
+            <option value="firefox">Firefox</option>
+            <option value="edge">Edge</option>
+            <option value="brave">Brave</option>
+            <option value="file">cookies.txt 文件</option>
+            <option value="none">不使用</option>
+          </select>
+          <span id="urlCookiesHint" class="muted" style="font-size:0.8rem;">YouTube 常需浏览器已登录；Auto 会自动尝试 Chrome Cookie</span>
+        </label>
+        <div id="urlProgress" class="url-progress" hidden>
+          <ol class="progress-steps">
+            <li data-step="downloading" data-video-label="正在下载视频…" data-audio-label="正在下载音频…">正在下载视频…</li>
+            <li data-step="downloading_model">正在下载转录模型…</li>
+            <li data-step="extracting">正在处理音频…</li>
+            <li data-step="transcribing">正在生成英文字幕…</li>
+            <li data-step="creating">正在创建课程…</li>
+            <li data-step="ready">完成</li>
+          </ol>
+          <p id="urlProgressMsg" class="progress-msg"></p>
+        </div>
+        <p id="urlImportMsg" class="warn-note" hidden></p>
+        <div class="btn-row end">
+          <button type="button" id="btnCancelUrlImport" class="btn btn-text">Cancel</button>
+          <button type="button" id="btnDoUrlImport" class="btn btn-accent">Create Workout</button>
+        </div>
+      </div>
+
+      <div id="importLocalPanel" class="import-panel" hidden>
+        <div id="localDropZone" class="drop-zone">
+          <p><strong>Select Video or Audio</strong></p>
+          <p class="muted">Video: MP4, MOV, MKV, AVI, WMV, RMVB · Audio: MP3, M4A, WAV, AAC, FLAC</p>
+          <div class="btn-row center">
+            <button type="button" id="btnChooseLocal" class="btn btn-ghost">Choose File</button>
+            <label class="btn btn-ghost">Browse…<input id="fileLocalVideo" type="file" accept=".mp4,.MP4,.mov,.MOV,.mkv,.avi,.wmv,.rmvb,.rm,.mp3,.MP3,.m4a,.M4A,.wav,.WAV,.aac,.AAC,.flac,.FLAC,.ogg,audio/*,video/mp4,video/quicktime,video/x-matroska,audio/mpeg,audio/mp4,audio/wav,audio/aac,audio/flac,audio/ogg" hidden /></label>
+          </div>
+        </div>
+        <div id="localFileMeta" class="local-file-meta" hidden>
+          <div>File name: <span id="localFileName">—</span></div>
+          <div>Type: <span id="localFileKind">—</span></div>
+          <div>Duration: <span id="localFileDuration">—</span></div>
+          <div>Size: <span id="localFileSize">—</span></div>
+        </div>
+        <label class="field">
+          <span>Title <span class="muted">(optional)</span></span>
+          <input id="localTitle" type="text" placeholder="Auto from file name if empty" />
+        </label>
+        <label class="field">
+          <span>Category</span>
+          <select id="localCategory"></select>
+        </label>
+        <label class="field">
+          <span>Language</span>
+          <select id="localLanguage">
+            <option value="auto" selected>Auto</option>
+            <option value="en">English</option>
+            <option value="zh">Chinese</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+          </select>
+          <span id="localLanguageHint" class="muted" style="font-size:0.8rem;">Language: Auto-detect</span>
+        </label>
+        <div id="localProgress" class="url-progress" hidden>
+          <ol class="progress-steps">
+            <li data-step="converting" data-active-label="正在读取媒体…" data-done-label="媒体已就绪" data-video-active="正在转换视频…" data-video-done="视频已转换" data-audio-active="正在读取音频…" data-audio-done="音频已就绪">正在读取媒体…</li>
+            <li data-step="downloading_model">正在下载转录模型…</li>
+            <li data-step="extracting" data-active-label="正在处理音频…" data-done-label="音频已处理">正在处理音频…</li>
+            <li data-step="transcribing" data-active-label="正在生成字幕…" data-done-label="字幕已生成">正在生成字幕…</li>
+            <li data-step="creating">正在创建课程…</li>
+            <li data-step="ready">完成</li>
+          </ol>
+          <p id="localProgressMsg" class="progress-msg"></p>
+        </div>
+        <p id="localImportMsg" class="warn-note" hidden></p>
+        <div class="btn-row end">
+          <button type="button" id="btnCancelLocalImport" class="btn btn-text">Cancel</button>
+          <button type="button" id="btnDoLocalImport" class="btn btn-accent" disabled>Create Workout</button>
+        </div>
+      </div>
+
+      <div id="importReadingPanel" class="import-panel" hidden>
+        <div id="readingDropZone" class="drop-zone">
+          <p><strong>Import Reading / 导入阅读材料</strong></p>
+          <p class="muted">.pdf · .pages · .txt · .docx → 本地 TTS 分段朗读（Kokoro）</p>
+          <div class="btn-row center">
+            <button type="button" id="btnChooseReading" class="btn btn-ghost">Choose File</button>
+            <label class="btn btn-ghost">Browse…<input id="fileReading" type="file" accept=".pdf,.pages,.txt,.docx,.PDF,.PAGES,.TXT,.DOCX,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden /></label>
+          </div>
+        </div>
+        <div id="readingFileMeta" class="local-file-meta" hidden>
+          <div>File name: <span id="readingFileName">—</span></div>
+          <div>Type: <span id="readingFileKind">—</span></div>
+          <div>Size: <span id="readingFileSize">—</span></div>
+        </div>
+        <label class="field">
+          <span>Title <span class="muted">(optional)</span></span>
+          <input id="readingTitle" type="text" placeholder="Auto from file name if empty" />
+        </label>
+        <label class="field">
+          <span>Category</span>
+          <select id="readingCategory"></select>
+        </label>
+        <label class="field">
+          <span>Voice / 声音</span>
+          <select id="readingVoice">
+            <option value="bm_george" selected>British Male</option>
+            <option value="bf_emma">British Female</option>
+            <option value="am_michael">American Male</option>
+            <option value="af_heart">American Female</option>
+          </select>
+        </label>
+        <div id="readingProgress" class="url-progress" hidden>
+          <ol class="progress-steps">
+            <li data-step="reading">正在读取文本…</li>
+            <li data-step="downloading_model">正在准备 TTS 模型…</li>
+            <li data-step="synthesizing">正在生成语音…</li>
+            <li data-step="creating">正在创建课程…</li>
+            <li data-step="ready">完成</li>
+          </ol>
+          <p id="readingProgressMsg" class="progress-msg"></p>
+        </div>
+        <p id="readingImportMsg" class="warn-note" hidden></p>
+        <div class="btn-row end">
+          <button type="button" id="btnCancelReadingImport" class="btn btn-text">Cancel</button>
+          <button type="button" id="btnDoReadingImport" class="btn btn-accent" disabled>Create Reading</button>
+        </div>
+      </div>
+
+      <div id="importFilesPanel" class="import-panel" hidden>
+        <div id="dropZone" class="drop-zone">
+          <p>Drop <strong>.mp4</strong> + English <strong>.srt</strong> (+ optional Chinese <strong>.srt</strong>)</p>
+          <div class="btn-row center">
+            <label class="btn btn-ghost">Choose MP4<input id="fileVideo" type="file" accept=".mp4,video/mp4" hidden /></label>
+            <label class="btn btn-ghost">English SRT<input id="fileSrt" type="file" accept=".srt,text/plain" hidden /></label>
+            <label class="btn btn-ghost">Chinese SRT (optional)<input id="fileSrtZh" type="file" accept=".srt,text/plain" hidden /></label>
+          </div>
+        </div>
+        <div class="picked">
+          <div>Video: <span id="pickedVideo" class="muted">none</span></div>
+          <div>English SRT: <span id="pickedSrt" class="muted">none</span></div>
+          <div>Chinese SRT: <span id="pickedSrtZh" class="muted">none (optional)</span></div>
+        </div>
+        <label class="field">
+          <span>Title</span>
+          <input id="lessonTitle" type="text" placeholder="e.g. Spokane Wildfires" />
+        </label>
+        <label class="field">
+          <span>Category</span>
+          <select id="filesCategory"></select>
+        </label>
+        <p id="importMsg" class="warn-note" hidden></p>
+        <div class="btn-row end">
+          <button type="button" id="btnCancelImport" class="btn btn-text">Cancel</button>
+          <button type="button" id="btnDoImport" class="btn btn-accent">Create Workout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Player: Video | Transcript | Notes -->
+  <section id="trainerView" class="page player-page" hidden>
+    <header class="site-header compact">
+      <div class="header-left">
+        <button type="button" id="btnBackLibrary" class="btn btn-text">← My Workouts</button>
+        <div class="brand-block">
+          <div class="brand small">Listening Ripper X</div>
+          <h1 id="trainerTitle" class="lesson-title">—</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="notesStatus" class="notes-status" aria-live="polite"></span>
+        <span id="meta" class="meta"></span>
+        <button type="button" id="btnVisualMode" class="btn btn-text" title="打开 Meaning Flow 意群实验（独立页面）">
+          Visual / 意群
+        </button>
+        <div class="export-wrap">
+          <button type="button" id="btnExportTranscript" class="btn btn-text" aria-haspopup="true" aria-expanded="false">
+            Export / 导出
+          </button>
+          <div id="exportMenu" class="export-menu" hidden role="menu">
+            <button type="button" class="export-item" data-format="srt" role="menuitem">Download SRT</button>
+            <button type="button" class="export-item" data-format="txt" role="menuitem">Download TXT</button>
+            <button type="button" class="export-item" data-format="json" role="menuitem">Download JSON</button>
+            <button type="button" class="export-item" data-format="docx" role="menuitem">Export Word / 导出 Word</button>
+          </div>
+        </div>
+        <button type="button" id="btnAddLessonTop" class="btn btn-text">+ Add Workout</button>
+      </div>
+    </header>
+
+    <div class="player-layout" id="playerLayout">
+      <section class="left-pane" id="leftPane">
+        <div class="media-col-label" id="mediaColLabel">
+          <span class="btn-en">Video</span>
+          <span class="btn-zh">视频</span>
+        </div>
+        <div class="tv-frame" id="tvFrame">
+          <div class="tv-bezel">
+            <div class="video-shell">
+              <video id="video" playsinline preload="metadata"></video>
+            </div>
+          </div>
+          <div class="tv-feet" aria-hidden="true"><span></span><span></span></div>
+        </div>
+        <div class="audio-frame" id="audioFrame" hidden>
+          <div class="audio-bezel">
+            <div class="audio-shell">
+              <div class="audio-glyph" aria-hidden="true">♪</div>
+              <audio id="audio" preload="metadata"></audio>
+              <input
+                type="range"
+                id="audioSeek"
+                class="audio-seek"
+                min="0"
+                max="1000"
+                value="0"
+                step="1"
+                aria-label="Timeline"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="transport">
+          <div class="transport-row">
+            <button type="button" id="btnPrev" class="btn btn-bilingual">
+              <span class="btn-en">Previous</span>
+              <span class="btn-zh">上一句</span>
+            </button>
+            <button type="button" id="btnPlay" class="btn btn-accent btn-bilingual">
+              <span class="btn-en">Play</span>
+              <span class="btn-zh">播放</span>
+            </button>
+            <button type="button" id="btnNext" class="btn btn-bilingual">
+              <span class="btn-en">Next</span>
+              <span class="btn-zh">下一句</span>
+            </button>
+            <button type="button" id="btnLoop" class="btn btn-bilingual" aria-pressed="false">
+              <span class="btn-en">Loop Off</span>
+              <span class="btn-zh">单句循环</span>
+            </button>
+            <button type="button" id="btnLoopMedia" class="btn btn-bilingual" aria-pressed="false" title="播完后从头再放整段">
+              <span class="btn-en">Media Loop</span>
+              <span class="btn-zh">整段循环</span>
+            </button>
+            <button type="button" id="btnAbRepeat" class="btn btn-bilingual" aria-pressed="false" title="点一下设 A，再点设 B 并循环；再点清除。适合长句听写。">
+              <span class="btn-en">A-B</span>
+              <span class="btn-zh">AB复读</span>
+            </button>
+          </div>
+          <div class="transport-row">
+            <button type="button" class="btn rate" data-rate="0.8">0.8×</button>
+            <button type="button" class="btn rate" data-rate="0.9">0.9×</button>
+            <button type="button" class="btn rate active" data-rate="1.0">1.0×</button>
+            <button type="button" class="btn rate" data-rate="1.1">1.1×</button>
+            <span class="sep"></span>
+            <button type="button" id="btnCC" class="btn" aria-pressed="false">CC</button>
+            <span id="timeLabel" class="time-label">00:00 / 00:00</span>
+          </div>
+
+          <div class="trim-panel">
+            <div class="trim-group">
+              <div class="trim-label">Start / 开始</div>
+              <button type="button" id="btnStartEarlier" class="btn btn-trim" title="开始提前 0.5 秒">
+                <span class="btn-en">−0.5s</span>
+                <span class="btn-zh">开始提前</span>
+              </button>
+              <button type="button" id="btnStartLater" class="btn btn-trim" title="开始推后 0.5 秒（剪掉前面）">
+                <span class="btn-en">+0.5s</span>
+                <span class="btn-zh">开始推后</span>
+              </button>
+            </div>
+            <div class="trim-group">
+              <div class="trim-label">End / 结束</div>
+              <button type="button" id="btnEndEarlier" class="btn btn-trim" title="结束提前 0.5 秒（剪掉后面）">
+                <span class="btn-en">−0.5s</span>
+                <span class="btn-zh">结束提前</span>
+              </button>
+              <button type="button" id="btnEndLater" class="btn btn-trim" title="结束延后 0.5 秒">
+                <span class="btn-en">+0.5s</span>
+                <span class="btn-zh">结束延后</span>
+              </button>
+            </div>
+            <button type="button" id="btnResetPad" class="btn btn-text btn-bilingual">
+              <span class="btn-en">Reset pad</span>
+              <span class="btn-zh">重置缓冲</span>
+            </button>
+          </div>
+          <p id="rangeInfo" class="range-info"></p>
+          <p id="trimHint" class="trim-hint" hidden></p>
+        </div>
+      </section>
+
+      <div class="col-resizer" id="resizeVideo" role="separator" aria-orientation="vertical" title="拖动调整宽度"></div>
+
+      <section class="study-pane" id="studyPane">
+        <div class="study-head" id="studyHead">
+          <div class="col-label cue-col-label">
+            <span>Transcript</span>
+            <span class="col-label-zh">字幕</span>
+            <button type="button" id="btnGenAllZh" class="cue-zh-all-btn" hidden title="为缺少中文的句子生成翻译">
+              生成全部中文
+            </button>
+            <button type="button" id="btnUndoMerge" class="cue-merge-undo-btn" hidden title="撤销最近一次合并">
+              撤销合并
+            </button>
+            <button type="button" id="btnAddToDrill" class="cue-drill-btn" hidden title="把勾选的句子加入精听精练">
+              加入精听精练
+            </button>
+            <div id="cueFormatToolbar" class="cue-format-toolbar" hidden role="toolbar" aria-label="Transcript formatting">
+              <button type="button" id="btnCueBold" class="tool-btn" title="Bold / 加粗" aria-label="Bold"><b>B</b></button>
+              <button type="button" id="btnCueRed" class="tool-btn" title="Red / 红字" aria-label="Red"><span class="tool-red">红</span></button>
+              <button type="button" id="btnCueBlue" class="tool-btn" title="Blue / 蓝字" aria-label="Blue"><span class="tool-blue">蓝</span></button>
+              <button type="button" id="btnCueUnderline" class="tool-btn" title="Underline / 下划线" aria-label="Underline"><span class="tool-underline">U</span></button>
+              <button type="button" id="btnCueClearFmt" class="tool-btn" title="Clear formatting / 清除格式" aria-label="Clear">清除</button>
+            </div>
+          </div>
+          <div class="col-resizer study-resizer" id="resizeStudy" role="separator" aria-orientation="vertical" title="拖动调整宽度"></div>
+          <div class="col-label notes-tools note-col-label">
+            <div class="notes-tools-row notes-tools-row-main">
+              <span class="notes-title">Notes <span class="col-label-zh">笔记</span></span>
+              <img
+                class="deco-cat-notes"
+                src="/static/decor/cat-notes.png"
+                alt=""
+                aria-hidden="true"
+                draggable="false"
+              />
+              <div class="notes-toolbar notes-text-toolbar" role="toolbar" aria-label="Notes formatting">
+                <button type="button" id="btnBold" class="tool-btn" title="Bold"><b>B</b></button>
+                <button type="button" id="btnRed" class="tool-btn" title="Red Text"><span class="tool-red">A</span></button>
+                <button type="button" id="btnHighlight" class="tool-btn" title="Highlight"><span class="tool-hl">H</span></button>
+                <button type="button" id="btnClearFmt" class="tool-btn" title="Clear Formatting">⌫</button>
+              </div>
+            </div>
+            <div class="notes-tools-row notes-tools-row-ink" role="toolbar" aria-label="Handwrite tools">
+              <button type="button" id="btnHandwrite" class="tool-btn tool-btn-wide" title="Handwrite / 手写" aria-pressed="false">
+                ✎ <span class="tool-wide-label">手写</span>
+              </button>
+              <button type="button" id="btnInkPen" class="tool-btn ink-only" title="Pen / 笔" aria-pressed="true" hidden>笔</button>
+              <button type="button" id="btnInkEraser" class="tool-btn ink-only" title="Eraser / 橡皮" aria-pressed="false" hidden>橡皮</button>
+              <button type="button" id="btnInkClear" class="tool-btn ink-only" title="Clear / 清空当前句笔迹" hidden>清空</button>
+              <button type="button" id="btnInkThin" class="tool-btn ink-only" data-ink-size="thin" title="Thin / 细" aria-pressed="false" hidden>细</button>
+              <button type="button" id="btnInkMid" class="tool-btn ink-only" data-ink-size="mid" title="Medium / 中" aria-pressed="true" hidden>中</button>
+              <button type="button" id="btnInkThick" class="tool-btn ink-only" data-ink-size="thick" title="Thick / 粗" aria-pressed="false" hidden>粗</button>
+              <span id="inkPointerHint" class="ink-pointer-hint ink-only" hidden title="Last pointer input">—</span>
+              <button type="button" id="btnBoardWindow" class="tool-btn tool-btn-wide" title="在独立窗口打开大画板（可拖到第二块屏幕）">
+                ↗ <span class="tool-wide-label">大画板</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="studyRows" class="study-rows"></div>
+      </section>
+    </div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

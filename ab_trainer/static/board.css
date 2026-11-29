@@ -1,0 +1,99 @@
+/* Second-screen handwriting board — full-window paper canvas */
+
+.board-page {
+  margin: 0;
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(255, 248, 235, 0.9), transparent 55%),
+    linear-gradient(180deg, #f7f1e7 0%, #f3ebe0 100%);
+  color: #4a3f35;
+  overflow: hidden;
+}
+
+.board-bar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid rgba(196, 165, 116, 0.35);
+  background: rgba(255, 252, 246, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.board-meta {
+  flex: 1 1 16rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.board-seg {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #7a6a58;
+}
+
+.board-text {
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: #3f362e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.board-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.board-status {
+  font-size: 0.7rem;
+  color: #9a8a78;
+  min-width: 3.5rem;
+}
+
+.board-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  margin: 0.65rem 0.85rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(196, 165, 116, 0.4);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    0 10px 28px rgba(90, 70, 40, 0.06);
+  background:
+    repeating-linear-gradient(
+      transparent,
+      transparent calc(2rem - 1px),
+      rgba(228, 215, 197, 0.45) calc(2rem - 1px),
+      rgba(228, 215, 197, 0.45) 2rem
+    ),
+    #fffdf8;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.board-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.board-canvas.is-eraser {
+  cursor: cell;
+}

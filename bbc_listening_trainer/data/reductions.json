@@ -1,0 +1,36 @@
+{
+  "reductions": [
+    ["going to", "gonna"],
+    ["want to", "wanna"],
+    ["got to", "gotta"],
+    ["have to", "hafta / ˈhæftə"],
+    ["has to", "hasta / ˈhæstə"],
+    ["kind of", "kinda"],
+    ["sort of", "sorta"],
+    ["out of", "outta"],
+    ["lot of", "lotta"],
+    ["don't know", "dunno"],
+    ["give me", "gimme"],
+    ["let me", "lemme"],
+    ["what are you", "whaddaya"],
+    ["what do you", "whaddaya"],
+    ["did you", "didja /dɪdʒə/"],
+    ["do you", "d'you /djə/"],
+    ["would you", "wouldja"],
+    ["could you", "couldja"],
+    ["told you", "tol' you /toʊldʒə/"],
+    ["next to", "nex'to"],
+    ["used to", "yoosta /ˈjuːstə/"],
+    ["supposed to", "s'posed to"],
+    ["trying to", "trynta"],
+    ["ought to", "otta"]
+  ],
+  "contractions_listen": [
+    "'ve",
+    "'re",
+    "'ll",
+    "'d",
+    "'s",
+    "n't"
+  ]
+}

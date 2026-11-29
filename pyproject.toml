@@ -1,0 +1,26 @@
+[project]
+name = "bbc-listening-trainer"
+version = "0.1.0"
+description = "BBC Listening Trainer — turn transcripts into focused English listening practice"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "python-docx>=1.1.0",
+]
+
+[project.optional-dependencies]
+llm = ["openai>=1.0.0"]
+
+[project.scripts]
+bbc-listen = "bbc_listening_trainer.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bbc_listening_trainer*"]
+
+[tool.setuptools.package-data]
+bbc_listening_trainer = ["data/*"]

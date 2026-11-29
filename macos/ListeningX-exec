@@ -1,0 +1,13 @@
+#!/bin/bash
+# ListeningX.app entry — runs without Terminal (LSUIElement).
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+LAUNCH="$ROOT/macos/launch-app.sh"
+
+if [[ ! -x "$LAUNCH" ]]; then
+  /usr/bin/osascript -e 'display dialog "找不到 ListeningX 启动脚本。" buttons {"好"} default button 1 with title "ListeningX 启动失败" with icon stop' >/dev/null 2>&1 || true
+  exit 1
+fi
+
+exec "$LAUNCH"

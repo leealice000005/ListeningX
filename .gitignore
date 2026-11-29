@@ -1,0 +1,15 @@
+output/
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.DS_Store
+.env
+ab_trainer/data/
+.runtime/
+logs/
+macos/ListeningX

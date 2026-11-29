@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Listening Ripper X · 大画板</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/board.css" />
+</head>
+<body class="board-page">
+  <header class="board-bar" role="toolbar" aria-label="Board tools">
+    <div class="board-meta">
+      <span id="boardSegLabel" class="board-seg">—</span>
+      <span id="boardText" class="board-text" title="">打开主窗口并选择一句字幕</span>
+    </div>
+    <div class="board-tools">
+      <button type="button" id="boardPen" class="tool-btn" aria-pressed="true" title="笔">笔</button>
+      <button type="button" id="boardEraser" class="tool-btn" aria-pressed="false" title="橡皮">橡皮</button>
+      <button type="button" id="boardClear" class="tool-btn" title="清空当前句笔迹">清空</button>
+      <button type="button" id="boardThin" class="tool-btn" data-size="thin" aria-pressed="false" title="细">细</button>
+      <button type="button" id="boardMid" class="tool-btn" data-size="mid" aria-pressed="true" title="中">中</button>
+      <button type="button" id="boardThick" class="tool-btn" data-size="thick" aria-pressed="false" title="粗">粗</button>
+      <span id="boardHint" class="ink-pointer-hint" title="Last pointer">—</span>
+      <span id="boardStatus" class="board-status" aria-live="polite"></span>
+    </div>
+  </header>
+  <main class="board-stage" id="boardStage">
+    <canvas id="boardCanvas" class="board-canvas" aria-label="Handwriting board"></canvas>
+  </main>
+  <script src="/static/board.js"></script>
+</body>
+</html>
